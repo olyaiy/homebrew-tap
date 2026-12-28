@@ -1,0 +1,26 @@
+name: Homebrew install
+on:
+  push:
+    branches: [main]
+    paths:
+      - Formula/bouncer.rb
+      - .github/workflows/install.yml
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - name: Install and test the published Linux formula
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install olyaiy/tap/bouncer
+          test "$(git -C "$(brew --repository olyaiy/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          bouncer --version
+          brew test olyaiy/tap/bouncer
