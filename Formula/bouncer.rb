@@ -1,18 +1,18 @@
 class Bouncer < Formula
   desc "Check AI agent Skills for malware and suspicious instructions"
   homepage "https://github.com/olyaiy/bouncer"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     url "https://github.com/olyaiy/bouncer/releases/download/v#{version}/bouncer-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "238b0ad881efbc9ce0bf1de647fc6501b9221e4683064b0b7809361d2f0fc328"
+    sha256 "42ff9686f932ccccf794cbbe152084621867fa39a7295d7375ee3c3669b5fc7d"
     depends_on arch: :arm64
   end
 
   on_linux do
     url "https://github.com/olyaiy/bouncer/releases/download/v#{version}/bouncer-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "a69fadd9af728d285dd849eddecb33d54b3eb5ed66db1215220b91c46bde6748"
+    sha256 "38565c54c0fd6d2007b555def587972ceaa90d2df47d88b7d2a900851f1ceb92"
     depends_on arch: :x86_64
   end
 
